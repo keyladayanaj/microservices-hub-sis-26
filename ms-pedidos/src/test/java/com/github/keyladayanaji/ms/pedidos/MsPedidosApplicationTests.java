@@ -1,4 +1,4 @@
-package com.github.keyladayanaji.ms_pedidos;
+package com.github.keyladayanaji.ms.pedidos;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,4 +1,4 @@
-package com.github.keyladayanaji.ms_pedidos;
+package com.github.keyladayanaji.ms.pedidos;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
