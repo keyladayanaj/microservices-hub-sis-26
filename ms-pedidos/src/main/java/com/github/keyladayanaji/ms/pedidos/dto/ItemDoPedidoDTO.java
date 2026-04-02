@@ -3,9 +3,16 @@ package com.github.keyladayanaji.ms.pedidos.dto;
 import com.github.keyladayanaji.ms.pedidos.entities.ItemDoPedido;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
 public class ItemDoPedidoDTO {
 
     private Long id;
