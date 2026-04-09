@@ -5,6 +5,7 @@ import com.github.keyladayanaj.ms.pagamentos.entities.Pagamento;
 import com.github.keyladayanaj.ms.pagamentos.entities.Status;
 import com.github.keyladayanaj.ms.pagamentos.exceptions.ResourceNotFoundException;
 import com.github.keyladayanaj.ms.pagamentos.repository.PagamentoRepository;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -54,6 +55,31 @@ public class PagamentoService {
         pagamento.setCodigoSeguranca(pagamentoDTO.getCodigoSeguranca());
         pagamento.setPedidoId(pagamentoDTO.getPedidoId());
     }
+
+    @Transactional
+    public PagamentoDTO updatePagamento(Long id, PagamentoDTO pagamentoDTO){
+
+        try {
+            Pagamento pagamento = pagamentoRepository.getReferenceById(id);
+            mapperDtoToPagamento(pagamentoDTO, pagamento);
+            pagamento.setStatus(pagamentoDTO.getStatus());
+            pagamento = pagamentoRepository.save(pagamento);
+            return new PagamentoDTO(pagamento);
+        } catch (EntityNotFoundException e) {
+            throw new ResourceNotFoundException("Recurso não encontrado. ID: " + id);
+        }
+    }
+
+    @Transactional
+    public void deletePagamentoById(Long id){
+
+        if(!pagamentoRepository.existsById(id)){
+            throw new ResourceNotFoundException("Recurso não encontrado. ID: " + id);
+        }
+
+        pagamentoRepository.deleteById(id);
+    }
+
 
 
 

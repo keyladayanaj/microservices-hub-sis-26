@@ -39,6 +39,28 @@ public class PagamentoController {
 
         URI uri = ServletUriComponentsBuilder
                 .fromCurrentRequestUri()
+                .path("/{id}")
+                .buildAndExpand(pagamentoDTO.getId())
+                .toUri();
+
+        return ResponseEntity.created(uri).body(pagamentoDTO);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PagamentoDTO> updateProduto(@PathVariable Long id,
+                                                      @Valid @RequestBody PagamentoDTO pagamentoDTO){
+
+        pagamentoDTO = pagamentoService.updatePagamento(id, pagamentoDTO);
+
+        return ResponseEntity.ok(pagamentoDTO);
+    }
+
+    @DeleteMapping("{id}")
+    public ResponseEntity<Void> deletePagamento(@PathVariable Long id){
+
+        pagamentoService.deletePagamentoById(id);
+
+        return ResponseEntity.noContent().build();
     }
 
 }
