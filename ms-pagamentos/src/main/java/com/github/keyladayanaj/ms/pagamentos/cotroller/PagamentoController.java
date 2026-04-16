@@ -20,7 +20,7 @@ public class PagamentoController {
 
     @GetMapping
     public ResponseEntity<List<PagamentoDTO>> getAll(){
-        List<PagamentoDTO> pagamentoDTOS = pagamentoService.finAllPagamentos();
+        List<PagamentoDTO> pagamentoDTOS = pagamentoService.findAllPagamentos();
         return ResponseEntity.ok(pagamentoDTOS);
     }
 
