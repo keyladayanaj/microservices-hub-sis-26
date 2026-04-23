@@ -16,6 +16,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -23,7 +24,6 @@ import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -58,7 +58,7 @@ public class PagamentoControllerTest {
         PagamentoDTO inputDto = new PagamentoDTO(pagamento);
         List<PagamentoDTO> list = List.of(inputDto);
         Mockito.when(pagamentoService.findAllPagamentos()).thenReturn(list);
-        ResultActions result = mockMvc.perform(get("/pagamentos")
+        ResultActions result = mockMvc.perform(MockMvcRequestBuilders.get("/pagamentos")
                 .accept(MediaType.APPLICATION_JSON));
         result.andDo(print());
         result.andExpect(status().isOk());
@@ -77,7 +77,7 @@ public class PagamentoControllerTest {
         PagamentoDTO respondeDTO = new PagamentoDTO(pagamento);
         Mockito.when(pagamentoService.findPagamentoById(existingId)).thenReturn(respondeDTO);
 
-        mockMvc.perform(get("/pagamentos/{id}", existingId)
+        mockMvc.perform(MockMvcRequestBuilders.get("/pagamentos/{id}", existingId)
                         .accept(MediaType.APPLICATION_JSON))
                 .andDo(print())
                 .andExpect(status().isOk())
@@ -97,7 +97,7 @@ public class PagamentoControllerTest {
         Mockito.when(pagamentoService.findPagamentoById(nonExistingId))
                 .thenThrow(new ResourceNotFoundException("Recurso não encontrado. ID: " + nonExistingId));
 
-        mockMvc.perform(get("/pagamentos/{id}", nonExistingId)
+        mockMvc.perform(MockMvcRequestBuilders.get("/pagamentos/{id}", nonExistingId)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound())
                 .andDo(print());
@@ -117,7 +117,7 @@ public class PagamentoControllerTest {
         PagamentoDTO respondeDTO = new PagamentoDTO(pagamento);
         Mockito.when(pagamentoService.savePagamento(any(PagamentoDTO.class))).thenReturn(respondeDTO);
 
-        mockMvc.perform(post("/pagamentos")
+        mockMvc.perform(MockMvcRequestBuilders.post("/pagamentos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_JSON)
                         .content(jsonRequestBody))
@@ -148,7 +148,7 @@ public class PagamentoControllerTest {
 
         Mockito.when(pagamentoService.savePagamento(any(PagamentoDTO.class))).thenReturn(responseDTO);
 
-        mockMvc.perform(post("/pagamentos")
+        mockMvc.perform(MockMvcRequestBuilders.post("/pagamentos")
                 .contentType(MediaType.APPLICATION_JSON)
                 .accept(MediaType.APPLICATION_JSON)
                 .content(jsonRequestBody))
@@ -168,7 +168,7 @@ public class PagamentoControllerTest {
         Mockito.when(pagamentoService.updatePagamento(eq(existingId), any(PagamentoDTO.class)))
                 .thenReturn(responseDTO);
 
-        mockMvc.perform(put("/pagamentos/{id}", existingId)
+        mockMvc.perform(MockMvcRequestBuilders.put("/pagamentos/{id}", existingId)
                 .contentType(MediaType.APPLICATION_JSON)
                 .accept(MediaType.APPLICATION_JSON)
                 .content(jsonRequestBody))
@@ -196,7 +196,7 @@ public class PagamentoControllerTest {
         PagamentoDTO requestDTO = new PagamentoDTO(pagamentoInvalido);
         String jsonRequestBody = objectMapper.writeValueAsString(requestDTO);
 
-        mockMvc.perform(put("/pagamentos/{id}", existingId)
+        mockMvc.perform(MockMvcRequestBuilders.put("/pagamentos/{id}", existingId)
                 .contentType(MediaType.APPLICATION_JSON)
                 .accept(MediaType.APPLICATION_JSON)
                 .content(jsonRequestBody))
@@ -216,7 +216,7 @@ public class PagamentoControllerTest {
         Mockito.when(pagamentoService.updatePagamento(eq(nonExistingId), any(PagamentoDTO.class)))
                 .thenThrow(new ResourceNotFoundException("Recurso não encontrado. ID: "+ nonExistingId));
 
-        mockMvc.perform(put("/pagamentos/{id}", nonExistingId)
+        mockMvc.perform(MockMvcRequestBuilders.put("/pagamentos/{id}", nonExistingId)
                 .accept(MediaType.APPLICATION_JSON)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(jsonRequestBody))
@@ -233,7 +233,7 @@ public class PagamentoControllerTest {
 
         Mockito.doNothing().when(pagamentoService).deletePagamentoById(existingId);
 
-        mockMvc.perform(delete("/pagamentos/{id}", existingId))
+        mockMvc.perform(MockMvcRequestBuilders.delete("/pagamentos/{id}", existingId))
                 .andExpect(status().isNoContent());
 
         Mockito.verify(pagamentoService).deletePagamentoById(existingId);
@@ -246,7 +246,7 @@ public class PagamentoControllerTest {
         Mockito.doThrow(new ResourceNotFoundException("Recurso não encontrado. ID: "+ nonExistingId))
                 .when(pagamentoService).deletePagamentoById(nonExistingId);
 
-        mockMvc.perform(delete("/pagamentos/{id}", nonExistingId))
+        mockMvc.perform(MockMvcRequestBuilders.delete("/pagamentos/{id}", nonExistingId))
                 .andExpect(status().isNotFound());
 
         Mockito.verify(pagamentoService).deletePagamentoById(nonExistingId);
