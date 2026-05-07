@@ -68,5 +68,19 @@ public class PagamentoControllerIT {
                 .andExpect(jsonPath("$.status").value("CRIADO"));
     }
 
+    @Test
+    void deletePagamentoShouldReturn204WhenIdExists() throws  Exception{
+        mockMvc.perform(delete("/pagamentos/{id}", existingId))
+                .andDo(print())
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void deletePagamnetoShouldReturn404WhenIdDoesNotExist() throws Exception{
+        mockMvc.perform(delete("/pagamentos/{id}", nonExistingId))
+                .andDo(print())
+                .andExpect(status().isNotFound());
+    }
+
 
 }
